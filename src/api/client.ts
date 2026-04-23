@@ -28,6 +28,9 @@ const scanNetwork = async (): Promise<string | null> => {
   return null;
 };
 
+// URL cloud placeholder (remplacer par l'URL Render après déploiement)
+const CLOUD_URL = 'https://your-app.onrender.com';
+
 export const getApiBaseUrl = async (): Promise<string> => {
   try {
     const savedIp = await AsyncStorage.getItem(STORAGE_KEY);
@@ -51,8 +54,8 @@ export const getApiBaseUrl = async (): Promise<string> => {
   } catch (e) {
     console.error('Erreur chargement IP:', e);
   }
-  // Fallback IP par défaut
-  return 'http://172.20.10.11:8000';
+  // Fallback: URL cloud (remplacer par l'URL Render après déploiement)
+  return CLOUD_URL;
 };
 
 export const getWsBaseUrl = async (): Promise<string> => {
