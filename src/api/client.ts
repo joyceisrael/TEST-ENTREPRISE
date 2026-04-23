@@ -1,7 +1,7 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const STORAGE_KEY = '@backend_ip';
+const STORAGE_KEY = '@backend_url';
 
 // Scanner le réseau local pour trouver le backend
 const scanNetwork = async (): Promise<string | null> => {
@@ -28,34 +28,31 @@ const scanNetwork = async (): Promise<string | null> => {
   return null;
 };
 
-// URL cloud fixe via localtunnel
-const CLOUD_URL = 'https://youtube-downloader-jojo.loca.lt';
-
 export const getApiBaseUrl = async (): Promise<string> => {
   try {
-    const savedIp = await AsyncStorage.getItem(STORAGE_KEY);
-    if (savedIp) {
-      // Vérifier si l'IP sauvegardée fonctionne toujours
+    const savedUrl = await AsyncStorage.getItem(STORAGE_KEY);
+    if (savedUrl) {
+      // Vérifier si l'URL sauvegardée fonctionne toujours
       try {
-        await axios.get(`http://${savedIp}/api/info?url=test`, { timeout: 2000 });
-        return `http://${savedIp}`;
+        await axios.get(`${savedUrl}/api/info?url=test`, { timeout: 2000 });
+        return savedUrl;
       } catch (e) {
-        // IP ne fonctionne plus, scanner le réseau
-        console.log('IP sauvegardée inactive, scan du réseau...');
+        // URL ne fonctionne plus, scanner le réseau
+        console.log('URL sauvegardée inactive, scan du réseau...');
       }
     }
 
     // Scanner automatiquement le réseau
     const foundIp = await scanNetwork();
     if (foundIp) {
-      await AsyncStorage.setItem(STORAGE_KEY, foundIp.replace('http://', ''));
+      await AsyncStorage.setItem(STORAGE_KEY, foundIp);
       return foundIp;
     }
   } catch (e) {
-    console.error('Erreur chargement IP:', e);
+    console.error('Erreur chargement URL:', e);
   }
-  // Fallback: URL cloud (remplacer par l'URL Render après déploiement)
-  return CLOUD_URL;
+  // Fallback: URL localtunnel par défaut
+  return 'https://ordinary-earwig-73.loca.lt';
 };
 
 export const getWsBaseUrl = async (): Promise<string> => {

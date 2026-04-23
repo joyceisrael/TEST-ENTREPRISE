@@ -13,11 +13,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../theme/ThemeContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const STORAGE_KEY = '@backend_ip';
+const STORAGE_KEY = '@backend_url';
 
 export const SettingsScreen: React.FC = () => {
   const { colors } = useTheme();
-  const [ipAddress, setIpAddress] = useState('172.20.10.11:8000');
+  const [backendUrl, setBackendUrl] = useState('https://ordinary-earwig-73.loca.lt');
 
   useEffect(() => {
     loadIpAddress();
@@ -27,7 +27,7 @@ export const SettingsScreen: React.FC = () => {
     try {
       const saved = await AsyncStorage.getItem(STORAGE_KEY);
       if (saved) {
-        setIpAddress(saved);
+        setBackendUrl(saved);
       }
     } catch (e) {
       console.error('Erreur chargement IP:', e);
@@ -35,7 +35,7 @@ export const SettingsScreen: React.FC = () => {
   };
 
   const saveIpAddress = async (value: string) => {
-    setIpAddress(value);
+    setBackendUrl(value);
     try {
       await AsyncStorage.setItem(STORAGE_KEY, value);
     } catch (e) {
@@ -184,9 +184,9 @@ export const SettingsScreen: React.FC = () => {
                 <Text style={styles.ipLabel}>Adresse IP du serveur</Text>
                 <TextInput
                   style={styles.input}
-                  value={ipAddress}
+                  value={backendUrl}
                   onChangeText={saveIpAddress}
-                  placeholder="ex: 192.168.1.65:8000"
+                  placeholder="ex: https://ordinary-earwig-73.loca.lt"
                   placeholderTextColor={colors.textMuted}
                   autoCapitalize="none"
                   autoCorrect={false}
