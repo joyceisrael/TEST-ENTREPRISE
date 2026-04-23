@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "YouTube Downloader",
+    "slug": "youtube-downloader-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.youtubedownloader.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "L'application a besoin d'accéder à votre bibliothèque pour sauvegarder les vidéos téléchargées.",
+        "NSDocumentsFolderUsageDescription": "L'application a besoin d'accéder aux documents pour gérer les téléchargements."
+      }
+    },
+    "android": {
+      "package": "com.youtubedownloader.app",
+      "permissions": [
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE",
+        "INTERNET",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.ACCESS_MEDIA_LOCATION",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
+    "web": {},
+    "plugins": [
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "L'application a besoin d'accéder à votre bibliothèque pour sauvegarder les vidéos téléchargées.",
+          "savePhotosPermission": "L'application a besoin de sauvegarder les vidéos téléchargées dans votre bibliothèque.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "db081db6-1ae5-4590-a483-9801dea70435"
+      }
+    }
+  }
+}

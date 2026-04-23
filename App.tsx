@@ -1,0 +1,33 @@
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import Toast from 'react-native-toast-message';
+import { StyleSheet } from 'react-native';
+import { AppNavigator } from './src/navigation/AppNavigator';
+import { ThemeProvider } from './src/theme/ThemeContext';
+import { DownloadProvider } from './src/context/DownloadContext';
+
+export default function App() {
+  return (
+    <GestureHandlerRootView style={styles.container}>
+      <SafeAreaProvider>
+        <ThemeProvider>
+          <DownloadProvider>
+            <NavigationContainer>
+              <AppNavigator />
+              <Toast />
+              <StatusBar style="light" />
+            </NavigationContainer>
+          </DownloadProvider>
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});
