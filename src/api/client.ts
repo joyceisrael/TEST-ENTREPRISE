@@ -51,8 +51,8 @@ export const getApiBaseUrl = async (): Promise<string> => {
   } catch (e) {
     console.error('Erreur chargement URL:', e);
   }
-  // Fallback: URL localtunnel par défaut
-  return 'https://ordinary-earwig-73.loca.lt';
+  // Fallback: IP locale par défaut (doit être sur le même Wi-Fi)
+  return 'http://192.168.1.70:8000';
 };
 
 export const getWsBaseUrl = async (): Promise<string> => {
