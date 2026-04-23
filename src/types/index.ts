@@ -46,9 +46,9 @@ export type MainTabParamList = {
   Settings: undefined;
 };
 
-// IP locale du PC (Wi-Fi: 192.168.1.65)
-export const API_BASE_URL = 'http://192.168.1.65:8000';
-export const WS_BASE_URL = 'ws://192.168.1.65:8000';
+// IP locale du PC (Wi-Fi: 172.20.10.11)
+export const API_BASE_URL = 'http://172.20.10.11:8000';
+export const WS_BASE_URL = 'ws://172.20.10.11:8000';
 
 export const SUPPORTED_FORMATS = ['MP4', 'MP3', 'WEBM'] as const;
 export const SUPPORTED_QUALITIES = [

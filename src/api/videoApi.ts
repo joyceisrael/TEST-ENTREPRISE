@@ -1,16 +1,18 @@
-import apiClient from './client';
-import { VideoInfo, DownloadRequest, DownloadProgress, WS_BASE_URL } from '../types';
+import { createApiClient, getWsBaseUrl } from './client';
+import { VideoInfo, DownloadRequest, DownloadProgress } from '../types';
 
 export const videoApi = {
   async getVideoInfo(url: string): Promise<VideoInfo> {
-    const response = await apiClient.get<VideoInfo>('/api/info', {
+    const client = await createApiClient();
+    const response = await client.get<VideoInfo>('/api/info', {
       params: { url },
     });
     return response.data;
   },
 
   async openDownloadsFolder(): Promise<void> {
-    await apiClient.post('/api/open_folder');
+    const client = await createApiClient();
+    await client.post('/api/open_folder');
   },
 };
 
@@ -24,9 +26,10 @@ export class DownloadWebSocket {
   }
 
   connect(request: DownloadRequest): Promise<void> {
-    return new Promise((resolve, reject) => {
+    return new Promise(async (resolve, reject) => {
       try {
-        this.ws = new WebSocket(`${WS_BASE_URL}/api/download`);
+        const wsBaseUrl = await getWsBaseUrl();
+        this.ws = new WebSocket(`${wsBaseUrl}/api/download`);
 
         this.ws.onopen = () => {
           console.log('WebSocket connected');

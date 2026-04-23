@@ -4,8 +4,9 @@ import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import * as MediaLibrary from 'expo-media-library';
 import { Platform } from 'react-native';
-import { DownloadItem, DownloadRequest, DownloadProgress, API_BASE_URL } from '../types';
+import { DownloadItem, DownloadRequest, DownloadProgress } from '../types';
 import { DownloadWebSocket } from '../api/videoApi';
+import { getApiBaseUrl } from '../api/client';
 
 const STORAGE_KEY = '@downloads';
 
@@ -36,7 +37,8 @@ export const DownloadProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     try {
       const safeName = fileName.replace(/[\\/:*?"<>|]/g, '_');
       const dest = `${FileSystem.documentDirectory ?? ''}${safeName}`;
-      const url = `${API_BASE_URL}/api/file?name=${encodeURIComponent(fileName)}`;
+      const baseUrl = await getApiBaseUrl();
+      const url = `${baseUrl}/api/file?name=${encodeURIComponent(fileName)}`;
 
       const res = await FileSystem.downloadAsync(url, dest);
       // Sauvegarde dans la galerie (avec permissions)
@@ -95,7 +97,9 @@ export const DownloadProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           updatedDownload.completedAt = new Date();
           if (progress.fileName) {
             // Rempli temporairement: on va ensuite télécharger sur le téléphone
-            updatedDownload.localPath = `${API_BASE_URL}/api/file?name=${encodeURIComponent(progress.fileName)}`;
+            getApiBaseUrl().then(baseUrl => {
+              updatedDownload.localPath = `${baseUrl}/api/file?name=${encodeURIComponent(progress.fileName!)}`;
+            });
 
             // Télécharger en arrière-plan sur le téléphone (offline)
             (async () => {
