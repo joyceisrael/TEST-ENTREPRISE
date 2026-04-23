@@ -28,8 +28,8 @@ const scanNetwork = async (): Promise<string | null> => {
   return null;
 };
 
-// URL cloud placeholder (remplacer par l'URL Render après déploiement)
-const CLOUD_URL = 'https://your-app.onrender.com';
+// URL cloud fixe via localtunnel
+const CLOUD_URL = 'https://youtube-downloader-jojo.loca.lt';
 
 export const getApiBaseUrl = async (): Promise<string> => {
   try {
