@@ -40,7 +40,8 @@
           "savePhotosPermission": "L'application a besoin de sauvegarder les vidéos téléchargées dans votre bibliothèque.",
           "isAccessMediaLocationEnabled": true
         }
-      ]
+      ],
+      "expo-font"
     ],
     "extra": {
       "eas": {
