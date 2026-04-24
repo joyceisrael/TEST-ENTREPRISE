@@ -31,6 +31,7 @@ export interface DownloadItem {
   completedAt?: Date;
   errorMessage?: string;
   localPath?: string;
+  fileName?: string;
 }
 
 export type RootStackParamList = {

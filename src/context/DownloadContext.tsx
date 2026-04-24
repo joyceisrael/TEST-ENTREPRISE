@@ -89,6 +89,7 @@ export const DownloadProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           updatedDownload.progress = 100;
           updatedDownload.completedAt = new Date();
           if (progress.fileName) {
+            updatedDownload.fileName = progress.fileName;
             // Rempli temporairement: on va ensuite télécharger sur le téléphone
             getApiBaseUrl().then(baseUrl => {
               updatedDownload.localPath = `${baseUrl}/api/file?name=${encodeURIComponent(progress.fileName!)}`;
