@@ -33,12 +33,10 @@ export const DownloadProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const downloadToDevice = useCallback(async (fileName: string): Promise<string | undefined> => {
     try {
-      // Nettoyer le nom de fichier: supprimer tous les caractères spéciaux et emojis
-      const safeName = fileName
-        .replace(/[\\/:*?"<>|]/g, '_')
-        .replace(/[^\x00-\x7F]/g, '') // Supprimer les caractères non-ASCII
-        .replace(/\s+/g, '_') // Remplacer les espaces par des underscores
-        .substring(0, 100); // Limiter la longueur
+      // Utiliser un nom de fichier court avec timestamp
+      const timestamp = Date.now();
+      const ext = fileName.split('.').pop() || 'mp4';
+      const safeName = `video_${timestamp}.${ext}`;
 
       const baseUrl = await getApiBaseUrl();
       const url = `${baseUrl}/api/file?name=${encodeURIComponent(fileName)}`;
