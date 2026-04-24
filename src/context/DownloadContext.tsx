@@ -2,8 +2,6 @@ import React, { createContext, useContext, useState, useCallback, useEffect } fr
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
-import * as MediaLibrary from 'expo-media-library';
-import { Platform } from 'react-native';
 import { DownloadItem, DownloadRequest, DownloadProgress } from '../types';
 import { DownloadWebSocket } from '../api/videoApi';
 import { getApiBaseUrl } from '../api/client';
@@ -36,22 +34,11 @@ export const DownloadProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const downloadToDevice = useCallback(async (fileName: string): Promise<string | undefined> => {
     try {
       const safeName = fileName.replace(/[\\/:*?"<>|]/g, '_');
-      const dest = `${FileSystem.documentDirectory ?? ''}${safeName}`;
       const baseUrl = await getApiBaseUrl();
       const url = `${baseUrl}/api/file?name=${encodeURIComponent(fileName)}`;
 
-      const res = await FileSystem.downloadAsync(url, dest);
-      // Sauvegarde dans la galerie (avec permissions)
-      try {
-        const perm = await MediaLibrary.requestPermissionsAsync();
-        if (perm.granted) {
-          const asset = await MediaLibrary.createAssetAsync(res.uri);
-          const info = await MediaLibrary.getAssetInfoAsync(asset);
-          return info.localUri ?? asset.uri;
-        }
-      } catch {
-        // Fallback si permissions refusées (Expo Go)
-      }
+      const res = await FileSystem.downloadAsync(url, safeName);
+      // Retourne l'URI locale pour partage via expo-sharing
       return res.uri;
     } catch (e) {
       console.log('Erreur downloadToDevice:', e);
