@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -6,7 +6,9 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
+  Modal,
 } from 'react-native';
+import { Video, ResizeMode, AVPlaybackStatus } from 'expo-av';
 import * as Sharing from 'expo-sharing';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -16,6 +18,7 @@ import { useDownloads } from '../context/DownloadContext';
 export const LibraryScreen: React.FC = () => {
   const { colors } = useTheme();
   const { downloads, clearCompleted } = useDownloads();
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
 
   const completedDownloads = downloads.filter((d) => d.status === 'completed');
 
@@ -117,6 +120,18 @@ export const LibraryScreen: React.FC = () => {
       justifyContent: 'center',
       alignItems: 'center',
     },
+    modalContainer: {
+      flex: 1,
+      backgroundColor: '#000000',
+    },
+    modalHeader: {
+      flexDirection: 'row',
+      justifyContent: 'flex-end',
+      padding: 16,
+    },
+    videoPlayer: {
+      flex: 1,
+    },
   });
 
   return (
@@ -147,7 +162,12 @@ export const LibraryScreen: React.FC = () => {
               key={download.id}
               style={styles.videoCard}
               activeOpacity={0.85}
-              onPress={async () => {
+              onPress={() => {
+                if (download.localPath && !download.localPath.startsWith('http')) {
+                  setSelectedVideo(download.localPath);
+                }
+              }}
+              onLongPress={async () => {
                 if (download.localPath && !download.localPath.startsWith('http')) {
                   const canShare = await Sharing.isAvailableAsync();
                   if (canShare) {
@@ -175,6 +195,29 @@ export const LibraryScreen: React.FC = () => {
           ))
         )}
       </ScrollView>
+
+      <Modal
+        visible={selectedVideo !== null}
+        animationType="slide"
+        onRequestClose={() => setSelectedVideo(null)}
+      >
+        <View style={styles.modalContainer}>
+          <View style={styles.modalHeader}>
+            <TouchableOpacity onPress={() => setSelectedVideo(null)}>
+              <Ionicons name="close" size={30} color="#FFFFFF" />
+            </TouchableOpacity>
+          </View>
+          {selectedVideo && (
+            <Video
+              source={{ uri: selectedVideo }}
+              style={styles.videoPlayer}
+              useNativeControls
+              resizeMode={ResizeMode.CONTAIN}
+              isLooping
+            />
+          )}
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
