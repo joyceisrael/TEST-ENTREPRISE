@@ -37,11 +37,13 @@ export const DownloadProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const timestamp = Date.now();
       const ext = fileName.split('.').pop() || 'mp4';
       const safeName = `video_${timestamp}.${ext}`;
+      // Utiliser le répertoire de téléchargement
+      const dest = FileSystem.documentDirectory + safeName;
 
       const baseUrl = await getApiBaseUrl();
       const url = `${baseUrl}/api/file?name=${encodeURIComponent(fileName)}`;
 
-      const res = await FileSystem.downloadAsync(url, safeName);
+      const res = await FileSystem.downloadAsync(url, dest);
       // Retourne l'URI locale pour partage via expo-sharing
       return res.uri;
     } catch (e) {
